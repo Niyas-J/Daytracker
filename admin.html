@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DayTracker Admin</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="admin-app">
+        <nav class="navbar" style="background: #2C2F36;">
+            <div class="logo">DayTracker ADMIN</div>
+            <div>
+                <button onclick="window.location.href='index.html'">Back to App</button>
+            </div>
+        </nav>
+
+        <div class="page-content">
+            <section id="user-approvals">
+                <h2>Pending Approvals</h2>
+                <div id="pending-list" class="habits-grid">
+                    <!-- Pending users here -->
+                </div>
+            </section>
+
+            <section id="ranking-groups" style="margin-top: 40px;">
+                <header>
+                    <h2>Ranking Groups</h2>
+                    <button class="btn-primary" onclick="createGroup()">+ New Group</button>
+                </header>
+                <div id="groups-list">
+                    <!-- Groups here -->
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script type="module" src="firebase.js"></script>
+    <script type="module" src="admin.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DayTracker - Friends Only Habit Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div id="app">
+        <!-- Auth Section -->
+        <section id="auth-section" class="active">
+            <div class="auth-container">
+                <h1>DayTracker</h1>
+                <div class="tabs">
+                    <button class="tab-btn active" onclick="switchAuthTab('login')">Login</button>
+                    <button class="tab-btn" onclick="switchAuthTab('signup')">Signup</button>
+                </div>
+                
+                <form id="login-form">
+                    <input type="email" id="login-email" placeholder="Email" required>
+                    <input type="password" id="login-password" placeholder="Password" required>
+                    <button type="submit">Login</button>
+                </form>
+
+                <form id="signup-form" class="hidden">
+                    <input type="text" id="signup-name" placeholder="Full Name" required>
+                    <input type="text" id="signup-display-name" placeholder="Display Name" required>
+                    <input type="email" id="signup-email" placeholder="Email" required>
+                    <input type="password" id="signup-password" placeholder="Password" required>
+                    <button type="submit">Sign Up</button>
+                </form>
+                <p id="auth-error" class="error"></p>
+            </div>
+        </section>
+
+        <!-- Main Dashboard -->
+        <section id="dashboard-section" class="hidden">
+            <nav class="navbar">
+                <div class="logo">DayTracker</div>
+                <div class="nav-links">
+                    <button onclick="showPage('habits')">Habits</button>
+                    <button onclick="showPage('rankings')">Rankings</button>
+                    <button onclick="showPage('settings')">Settings</button>
+                    <button onclick="logout()">Logout</button>
+                </div>
+            </nav>
+
+            <div id="habits-page" class="page-content active">
+                <header>
+                    <h2>My Habits</h2>
+                    <button class="btn-primary" onclick="openHabitModal()">+ New Habit</button>
+                </header>
+                <div id="habits-list" class="habits-grid">
+                    <!-- Habits injected here -->
+                </div>
+            </div>
+
+            <div id="rankings-page" class="page-content hidden">
+                <header>
+                    <h2>Friends Leaderboard</h2>
+                    <div id="ranking-status"></div>
+                </header>
+                <div id="rankings-list" class="rankings-list">
+                    <!-- Rankings injected here -->
+                </div>
+                <div class="charts-container">
+                    <canvas id="rankingChart"></canvas>
+                </div>
+            </div>
+
+            <div id="settings-page" class="page-content hidden">
+                <h2>Settings</h2>
+                <div class="setting-item">
+                    <label>
+                        <input type="checkbox" id="ranking-opt-in"> Participate in Rankings
+                    </label>
+                    <p class="hint">Admins must approve your participation.</p>
+                </div>
+                <div class="setting-item">
+                    <label>Daily Reminder Time</label>
+                    <input type="time" id="reminder-time">
+                    <button onclick="saveReminderSettings()">Save</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Habit Modal -->
+    <div id="habit-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close" onclick="closeHabitModal()">&times;</span>
+            <h3 id="modal-title">New Habit</h3>
+            <form id="habit-form">
+                <input type="text" id="habit-name" placeholder="Habit Name" required>
+                <input type="number" id="habit-goal" placeholder="Monthly Goal (days)" min="1" max="31" required>
+                <button type="submit">Save Habit</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Firebase SDKs (using modules in script.js, but config here usually or via module) -->
+    <script type="module" src="firebase.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+</html>

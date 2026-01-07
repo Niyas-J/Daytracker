@@ -1,0 +1,29 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper function to check if user is admin
+    function isAdmin() {
+      return get(request.auth.uid).data.role == 'admin';
+    }
+
+    // Users: Users can read/write their own profile.
+    // Admins can read/write all users.
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+      allow read, write: if isAdmin();
+    }
+
+    // Habits: Users only access their own habits
+    match /habits/{habitId} {
+      allow create: if request.auth != null && request.resource.data.uid == request.auth.uid;
+      allow read, update, delete: if request.auth != null && resource.data.uid == request.auth.uid;
+    }
+
+    // Ranking Groups: Only admins manage groups. Members can read.
+    match /ranking_groups/{groupId} {
+      allow read: if request.auth != null; // Refine this to member-only later
+      allow write: if isAdmin();
+    }
+  }
+}

@@ -1,0 +1,11 @@
+
+# System
+Thumbs.db
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+# Dependencies (if any in future)
+node_modules/
